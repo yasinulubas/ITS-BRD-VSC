@@ -1,30 +1,30 @@
-Analyse Aufgabenstellung: 
+# Sieb des Eratosthenes (ARM Assembly & Java Referenz)
 
-In main.s --> nur Kommentare --> Ziel: Beschreibung, was Code machen muss
+Dokumentation und Vorstrukturierung für die Umsetzung des **Sieb des Eratosthenes** bis **1000** auf dem **ITS-Board** (`main.s`), inklusive Referenz-Implementierung in **Java**.
 
-Alle Primzahlen von 2 bis 1000 herausfinden
+---
 
-Ziel der Aufgabe jetzt: Funktionalität festlegen
+## 1. Analyse der Aufgabenstellung
 
-Grafische Umsetzung des Speichers
+* **Ausgangslage in `main.s`:** Zu Beginn nur Kommentare als Struktur- und Funktionsbeschreibung, was der spätere Assembly-Code leisten muss.
+* **Ziel der Aufgabe:** Alle Primzahlen von **2 bis 1000** ermitteln.
+* **Aktueller Fokus:** Funktionalität klar festlegen, Speichermodell visualisieren und Teilfunktionen sauber strukturieren, bevor die finale ARM-Assembler-Implementierung geschrieben wird.
 
-Teilfunktionen: 
+---
 
-1. Sieb 
-- Filter Primzahlen
-- Ein Feld der Größe 1001 Bytes (Indizes 0 bis 1000)
-- Feldindex entspricht der jeweiligen Zahl
-- Wert 1 = Zahl ist (noch) als Primzahl markiert
-- Wert 0 = Zahl ist gestrichen (keine Primzahl)
-- Äußere Schleife: p läuft von 2 bis sqrt(1000) also p <= 31
-- Wenn SiebFeld[p] == 1:
-    - Innere Schleife: Streiche Vielfache ab p*p (k = p*p; k <= 1000; k += p)
-        SiebFeld[k] = 0
+## 2. Speichermodell & grafische Umsetzung
 
-2. Abspeichern: 
-- Durchlaufen SiebFeld von i = 2 bis 1000
-- Wenn SiebFeld[i] == 1; 
-    - Schreibe die Zahl i (den Index) in das Ergebnis-Feld 'Primzahl'
+### Sieb-Feld (`SiebFeld` / `Sieb`)
+* **Größe:** `1001` Bytes (Indizes `0` bis `1000`)
+* **Bedeutung des Index:** Entspricht der geprüften Zahl `n` (`0 ≤ n ≤ 1000`)
+* **Bedeutung des Wertes:**
+  * `1` = Zahl ist aktuell als Primzahl markiert
+  * `0` = Zahl ist gestrichen (keine Primzahl)
+
+```text
+Index:   [ 0 ] [ 1 ] [ 2 ] [ 3 ] [ 4 ] [ 5 ] [ 6 ] ... [ 31 ] ... [ 1000 ]
+Wert:    [ 0 ] [ 0 ] [ 1 ] [ 1 ] [ 0 ] [ 1 ] [ 0 ] ... [ 1  ] ... [ 0/1  ]
+Zahl:      0     1     2     3     4     5     6   ...   31   ...   1000
 
 -------------------------------------------------
 
