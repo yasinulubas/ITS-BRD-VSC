@@ -117,17 +117,18 @@
   "cmake.ignoreCMakeListsMissing": true,
   "C_Cpp_Runner.msvcBatchPath": "",
   "clangd.arguments": [
-    "--compile-commands-dir=c:\\Users\\yasin\\TI_Labor\\git_projekt\\ITS_Board\\Programs\\A1ASM\\out\\A1ASM\\ITSboard_Assembly\\Debug"
+    "--compile-commands-dir=${workspaceFolder}/Programs/StoppuhrASM/out/StoppuhrASM/ITSboard_Assembly/Debug"
   ],
   "debug.hideSlowPreLaunchWarning": true,
   "debug.showInStatusBar": "never",
   "files.associations": {
-    "*.s": "arm-debugger.arm",
+    "*.s": "platformio-debug.asm",
     "*.c": "c",
     "*.h": "c"
   },
   "memory-inspector.addressPadding": "32bit",
   "memory-inspector.groupings.groupsPerRow": "Autofit",
   "memory-inspector.groupings.MAUsPerGroup": 4,
-  "memory-inspector.scrollingBehavior": "Auto-Append"
+  "memory-inspector.scrollingBehavior": "Auto-Append",
+  "cmsis-csolution.autoDebugLaunch": false
 }

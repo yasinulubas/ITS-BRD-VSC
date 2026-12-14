@@ -5,8 +5,26 @@
         },
         "Programs/A1ASM/A1ASM": {
             "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/A2ASM/A2ASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/A3ASM/A3ASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/AufgabeVLASM/AufgabeVLASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/PrimzahlSiebASM/PrimzahlSiebASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/StoppuhrASM/StoppuhrASM": {
+            "activeTargetType": "ITSboard_Assembly"
+        },
+        "Programs/TestNewFontAssembler/TestNewFontAssembler": {
+            "activeTargetType": "ITSboard_Assembly"
         }
     },
-    "activeSolution": "../Programs/A1ASM/A1ASM.csolution.yml",
+    "activeSolution": "../Programs/StoppuhrASM/StoppuhrASM.csolution.yml",
     "activeTarget": "ITSboard_Assembly"
 }

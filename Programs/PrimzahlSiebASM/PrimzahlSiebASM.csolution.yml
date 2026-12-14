@@ -1,4 +1,5 @@
 solution:
+  # Regenerate the missing .cmsis debug configuration with: cbuild --update-rte PrimzahlSiebASM.csolution.yml
   created-for: CMSIS-Toolbox@2.4.0
   cdefault:
   compiler: AC6
