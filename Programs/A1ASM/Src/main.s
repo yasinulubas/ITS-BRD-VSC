@@ -9,6 +9,8 @@
 ;
 ;*******************************************************************************
     EXTERN initITSboard ; Helper to organize the setup of the board
+    extern lcdPrintInt
+
 
     EXPORT main         ; we need this for the linker
                         ;- In this context it set the entry point,too
@@ -26,7 +28,13 @@ GPIO_D_CLR          equ (GPIOD_BASE + 0x1A)
     AREA  |.text|, CODE, READONLY, ALIGN = 3
     ALIGN
 main
-    BL initITSboard             ; needed by the board to setup
+    BL initITSboard             ; needed by the board to setup 
+    mov r0, #3
+    bl lcdPrintInt
+
+
+
+
     nop                         ; no operation
     LDR     R6, =GPIO_D_SET     ; get address of the GPIO data set register
     LDR     R7, =GPIO_D_CLR     ; get address of the GPIO data clear register
