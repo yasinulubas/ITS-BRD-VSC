@@ -28,10 +28,10 @@ TIM2_PSC			equ (TIM2_BASE + 0x28)   ; Prescaler  resolution
 TIM2_ERG			equ (TIM2_BASE + 0x14)   ; 16 Bit register, Bit 0 : 1 Restart Timer
 
 ; Bitmasken für die Taster
-MASKE_S5			equ (1 << 5)
-MASKE_S6			equ	(1 << 6)
-MASKE_S7			equ (1 << 7)
-MASKE_S5_S6_S7		equ 0xE0
+BUTTON_5			equ 0x20
+BUTTON_6			equ 0x40
+BUTTON_7			equ 0x80
+BUTTONS_MASK		equ 0xE0
 
     EXTERN initITSboard
     EXTERN GUI_init
@@ -115,8 +115,8 @@ read_buttons	PROC
 		NOP
 		ldr		R0, =GPIO_F_PIN
 		LDRH	R0, [R0]				; 16-Bit-Register der Taster einlesen
-		AND		R0, R0, #MASKE_S5_S6_S7	; Nur relevante Bits werden mitgenommen
-		EOR		R0, R0, #MASKE_S5_S6_S7	; Bits invertieren (0 -> 1 für gedrückt)
+		AND		R0, R0, #BUTTONS_MASK	; Nur relevante Bits werden mitgenommen
+		EOR		R0, R0, #BUTTONS_MASK	; Bits invertieren (0 -> 1 für gedrückt)
 		BX		LR
 		ENDP
 
