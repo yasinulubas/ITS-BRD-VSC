@@ -16,7 +16,7 @@ GPIOD_BASE			equ	(AHB1PERIPH_BASE + 0x0C00)
 GPIOF_BASE			equ	(AHB1PERIPH_BASE + 0x1400)
 TIM2_BASE           equ (APB1PERIPH_BASE + 0x0000)
 	
-GPIO_F_PIN        	equ	(GPIOF_BASE + 0x10)		; Adresse zum Auslesen des aktuellen Zustands der Taster 
+GPIO_F_PIN        	equ	(GPIOF_BASE + 0x10)		; Adresse zum Auslesen des aktuellen Zustand der Taster 
 
 GPIO_D_PIN			equ	(GPIOD_BASE + 0x10)		; Auslesen von aktuellen Zustand von LEDs
 GPIO_D_SET			equ (GPIOD_BASE + 0x18)		; Bei 1 an entsprechendem Bit --> LED geht an (andere LEDs nicht beeinflusst)
