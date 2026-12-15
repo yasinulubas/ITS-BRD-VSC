@@ -1,13 +1,11 @@
 ;******************** (C) COPYRIGHT HAW-Hamburg ********************************
 ;* File Name          : main.s
-;* Author             : Franz Korf	
-;* Version            : V1.0
-;* Date               : 11.05.2022
-;* Description        : Rahmen zur Loesung von GTP Woche 7-9 (Stoppuhr).
+;* Author             : Joscha und Yasin	
+;* Description        : Stoppuhr Aufgabe Wochen 7 - 9
 ;
 ;*******************************************************************************
 
-; Define address of selected GPIO and Timer registers
+; Vorgegebene Konstanten: 
 PERIPH_BASE     	equ	0x40000000                 ;Peripheral base address
 AHB1PERIPH_BASE 	equ	(PERIPH_BASE + 0x00020000)
 APB1PERIPH_BASE     equ PERIPH_BASE
@@ -27,11 +25,26 @@ TIMER				equ (TIM2_BASE + 0x24)   ; CNT : current time stamp (32 bit),  resoluti
 TIM2_PSC			equ (TIM2_BASE + 0x28)   ; Prescaler  resolution
 TIM2_ERG			equ (TIM2_BASE + 0x14)   ; 16 Bit register, Bit 0 : 1 Restart Timer
 
-; Bitmasken für die Taster
+; Bitmasken für die Taster:
 BUTTON_5			equ 0x20
 BUTTON_6			equ 0x40
 BUTTON_7			equ 0x80
 BUTTONS_MASK		equ 0xE0
+
+; Zustände:
+INIT				equ	0
+RUNNING				equ	1
+HOLD				equ	2
+
+; Bitmasken für LEDs:
+LED_D8				equ 0x01
+LED_D9				equ 0x02
+ALL_LED_MASK		equ 0xFF				; Löschen der LEDs
+
+; Zeitkonstanten für Moduloberechnung: 
+TICKS_PER_10MS		equ	1000 				; (10 ms = nn)
+TICKS_PER_SEC		equ	100000 				; (1 s = ss)
+TICKS_PER_MIN		equ 6000000				; (1 min = mm) 
 
     EXTERN initITSboard
     EXTERN GUI_init
@@ -52,6 +65,7 @@ BUTTONS_MASK		equ 0xE0
 DEFAULT_BRIGHTNESS	DCW     800
 MY_TEXT				DCB		"Mal schauen, welcher Schalter gedrueckt wird.", 0
 TIME_TEST			DCB		"00:00.00", 0
+TIME_TEST2			DCB		"11:11.11", 0
 
 ;********************************************
 ; Code section, aligned on 8-byte boundery
@@ -89,6 +103,8 @@ main	PROC
 		MOV		R1, #3
 		BL		lcdGotoXY
 		LDR		R0, =TIME_TEST
+		MOV		R1, #3
+		STRB	R1, [R0, #4]
 		BL		lcdPrintS
 
 		MOV		R0, #12
@@ -115,8 +131,8 @@ read_buttons	PROC
 		NOP
 		ldr		R0, =GPIO_F_PIN
 		LDRH	R0, [R0]				; 16-Bit-Register der Taster einlesen
-		AND		R0, R0, #BUTTONS_MASK	; Nur relevante Bits werden mitgenommen
-		EOR		R0, R0, #BUTTONS_MASK	; Bits invertieren (0 -> 1 für gedrückt)
+		AND		R0, R0, #ALL_BUTTONS_MASK	; Nur relevante Bits werden mitgenommen
+		EOR		R0, R0, #ALL_BUTTONS_MASK	; Bits invertieren (0 -> 1 für gedrückt)
 		BX		LR
 		ENDP
 
